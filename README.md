@@ -1,27 +1,34 @@
 # Z-CODE
 
-Projeto Lua para identificar Matchas Espelhados que estejam presentes e acessíveis no Workspace da experiência autorizada.
+Projeto Lua para identificar Matchas Espelhados presentes e acessíveis no Workspace da experiência autorizada.
 
-## Estrutura
+## Ponto de entrada
 
-- `src/Config.lua`: palavras-chave, cores e limites.
-- `src/ObjectRegistry.lua`: registro dos objetos identificados.
-- `src/ObjectScanner.lua`: varredura inicial dos descendentes do Workspace.
-- `src/ESP.lua`: destaque visual com `HighlightDepthMode.Occluded`, respeitando a oclusão.
-- `src/EventManager.lua`: acompanha objetos adicionados/removidos.
-- `src/Theme.lua`: paleta visual.
-- `src/Main.lua`: interface e inicialização.
+- `ZCode.lua`: bundle independente com scanner, registro, eventos, destaque visual e painel. É o arquivo principal para execução no ambiente autorizado.
+
+## Módulos-fonte
+
+A pasta `src/` mantém a separação lógica do planejamento:
+
+- `Config.lua`: palavras-chave, cores e opções.
+- `ObjectRegistry.lua`: registro dos objetos identificados.
+- `ObjectScanner.lua`: varredura inicial do Workspace.
+- `ESP.lua`: destaque visual.
+- `EventManager.lua`: acompanha objetos adicionados/removidos.
+- `Theme.lua`: paleta visual.
+- `Main.lua`: referência da inicialização modular.
 
 ## Configuração
 
-Ajuste `TargetKeywords` em `src/Config.lua` para corresponder aos nomes reais usados pelos desenvolvedores. O scanner procura correspondência parcial e diferencia maiúsculas/minúsculas de forma insensível.
+Edite `Config.Keywords` no início de `ZCode.lua` para corresponder aos nomes reais usados na experiência (por exemplo, `matcha` ou `matcha_espelhado`).
 
-## Escopo e limitações
+## Comportamento e limites
 
-O scanner percorre somente instâncias replicadas e acessíveis no Workspace do cliente. O destaque usa modo **Occluded**, portanto não tenta desenhar através de paredes. Não há teleporte, coleta automática, leitura de dados privados ou tentativa de contornar proteções.
+- Varre somente instâncias replicadas e acessíveis no `Workspace` do cliente.
+- Usa `HighlightDepthMode.Occluded`: o destaque respeita a oclusão e não desenha através de paredes.
+- Não inclui teleporte, coleta automática, leitura de dados privados ou tentativa de contornar proteções.
+- O painel permite atualizar a varredura, ligar/desligar o destaque e fechar, removendo os eventos e instâncias criadas.
 
-Os arquivos estão organizados como módulos Lua. A inicialização exige que os módulos estejam disponíveis no mesmo ambiente de execução; `Main.lua` usa `require` sobre a pasta do projeto. A forma de empacotar/fornecer módulos depende do ambiente autorizado fornecido pelos desenvolvedores.
+## Interface
 
-## Encerramento
-
-O botão **Fechar** desconecta eventos, remove os destaques e destrói a interface.
+O painel usa identidade escura com acento vermelho, pode ser arrastado pela barra superior e informa a quantidade de Matchas identificados.
